@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maria Gallego-Ortiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Maria Gallego-Ortiz — Ph.D. Candidate in Philosophy, Boston College. Imagination, ethics, and the moral life.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf6ee;
+    --paper: #f7f1e6;
+    --ink: #11053b;
+    --ink-soft: #4a3f30;
+    --rule: #d4c8b0;
+    --accent: #7b219f;
+    --display: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+    --body: "EB Garamond", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.55;
+    font-feature-settings: "liga","onum","kern";
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); }
+  a:hover { color: var(--ink); border-color: var(--ink); }
+  hr.rule { height: 1px; background: var(--rule); border: 0; margin: 0; }
+  .small-caps { font-family: var(--body); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; }
+  .accent { color: var(--accent); }
+  .italic { font-style: italic; }
+
+  /* Layout */
+  header.nav {
+    border-bottom: 1px solid var(--rule);
+    padding: 28px 72px 22px;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+    position: sticky; top: 0; background: var(--bg); z-index: 5;
+  }
+  .brand { font-family: var(--display); font-size: 22px; font-style: italic; color: var(--ink); letter-spacing: .2px; cursor: pointer; }
+  nav.menu { display: flex; gap: 28px; flex-wrap: wrap; }
+  nav.menu a {
+    font-size: 14px; color: var(--ink-soft); border-bottom: 1px solid transparent;
+    padding-bottom: 2px; cursor: pointer; transition: color .15s, border-color .15s;
+  }
+  nav.menu a:hover { color: var(--ink); }
+  nav.menu a.active { color: var(--accent); border-color: var(--accent); font-style: italic; }
+
+  section { padding: 56px 72px; }
+  .grid-side { display: grid; grid-template-columns: 180px 1fr; gap: 56px; }
+  .grid-hero { display: grid; grid-template-columns: 1fr 280px; gap: 64px; align-items: start; padding: 88px 72px 56px; }
+  h1.display {
+    font-family: var(--display); font-weight: 400;
+    font-size: 76px; line-height: 1.02; margin: 0 0 28px; letter-spacing: -1px;
+  }
+  h1.page-title {
+    font-family: var(--display); font-weight: 400;
+    font-size: 56px; line-height: 1.05; margin: 0; letter-spacing: -.5px;
+  }
+  .tagline { font-family: var(--display); font-size: 24px; line-height: 1.4; font-style: italic; color: var(--ink-soft); max-width: 540px; margin: 0; }
+  .lede { font-family: var(--display); font-size: 22px; line-height: 1.45; font-style: italic; max-width: 620px; margin: 0; }
+
+  .portrait {
+    aspect-ratio: 4/5; border: 1px solid var(--rule); overflow: hidden; position: relative;
+    box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 12px 30px rgba(40,30,20,.08);
+  }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: saturate(.92) contrast(1.02); }
+
+  .section-label { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .section-label .num { font-family: var(--display); font-style: italic; font-size: 16px; color: var(--accent); }
+  .section-label .line { flex: 1; height: 1px; background: var(--rule); }
+
+  /* Bio drop cap */
+  .bio p { margin: 0 0 18px; font-size: 19px; line-height: 1.55; }
+  .bio p:last-child { margin-bottom: 0; }
+  .bio p.first::first-letter {
+    float: left; font-family: var(--display); font-size: 76px; line-height: .9;
+    margin-right: 10px; margin-top: 6px; color: var(--accent); font-weight: 400;
+  }
+
+  /* Lists */
+  .pub-list, .talk-list, .cv-list { list-style: none; margin: 0; padding: 0; }
+  .pub-list li {
+    display: grid; grid-template-columns: 36px 100px 1fr; gap: 16px;
+    padding: 24px 0; border-bottom: 1px solid var(--rule); align-items: baseline;
+  }
+  .pub-list .idx { font-family: var(--display); font-style: italic; color: var(--ink-soft); font-size: 14px; }
+  .pub-list .yr  { font-family: var(--display); font-style: italic; color: var(--accent); font-size: 18px; }
+  .pub-list .authors { font-size: 16px; color: var(--ink-soft); margin-bottom: 4px; }
+  .pub-list .title { font-family: var(--display); font-size: 22px; line-height: 1.25; }
+  .pub-list .venue { font-style: italic; color: var(--ink-soft); margin-top: 4px; font-size: 16px; }
+  .pub-list .doi { margin-left: 12px; font-family: var(--mono); font-style: normal; font-size: 12px; color: var(--accent); border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
+
+  .home-pub-list li { display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+  .home-pub-list .yr { font-family: var(--display); font-style: italic; color: var(--accent); font-size: 18px; }
+  .home-pub-list .title { font-family: var(--display); font-size: 22px; line-height: 1.25; }
+  .home-pub-list .venue { font-style: italic; color: var(--ink-soft); margin-top: 4px; }
+
+  .interests { list-style: none; margin: 0; padding: 0; column-count: 2; column-gap: 48px; }
+  .interests li { break-inside: avoid; padding: 8px 0; border-bottom: 1px dotted var(--rule); font-size: 17px; }
+  .interests li::before { content: "—"; color: var(--accent); font-family: var(--display); font-style: italic; margin-right: 8px; }
+
+  .course { display: grid; grid-template-columns: 120px 1fr; gap: 32px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+  .course .yr { font-family: var(--display); font-style: italic; color: var(--accent); font-size: 17px; }
+  .course .role { font-family: var(--display); font-size: 24px; font-weight: 500; }
+  .course .where { font-style: italic; color: var(--ink-soft); margin-top: 2px; }
+  .course-tags { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .course-tags li { font-size: 16px; }
+  .course-tags li::before { content: "·"; color: var(--accent); margin-right: 6px; }
+
+  .talk-row { display: grid; grid-template-columns: 100px 1fr; gap: 32px; padding: 24px 0; border-top: 1px solid var(--rule); }
+  .talk-row .yr { font-family: var(--display); font-size: 32px; font-style: italic; color: var(--accent); line-height: 1; }
+  .talk-row ul { list-style: none; margin: 0; padding: 0; }
+  .talk-row li { margin-bottom: 18px; }
+  .talk-row li:last-child { margin-bottom: 0; }
+  .talk-row .t { font-family: var(--display); font-size: 20px; line-height: 1.3; }
+  .talk-row .v { font-style: italic; color: var(--ink-soft); font-size: 15px; margin-top: 2px; }
+
+  .cv-row { display: grid; grid-template-columns: 180px 1fr; gap: 32px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .cv-row .yr { font-family: var(--display); font-style: italic; color: var(--accent); font-size: 16px; }
+  .cv-row .primary { font-family: var(--display); font-size: 20px; }
+  .cv-row .secondary { font-style: italic; color: var(--ink-soft); font-size: 15px; }
+  .cv-row .tertiary { font-size: 14px; color: var(--ink-soft); margin-top: 6px; }
+
+  .cv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding: 32px 72px 8px; }
+  .cv-cols ul { list-style: none; margin: 0; padding: 0; }
+  .cv-cols li { padding: 8px 0; border-bottom: 1px dotted var(--rule); display: flex; justify-content: space-between; }
+  .cv-cols li.italic { font-style: italic; }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding: 88px 72px 56px; }
+  dl.contact { margin: 0; align-self: end; }
+  dl.contact > div { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  dl.contact dt { }
+  dl.contact dd { margin: 0; font-family: var(--display); font-size: 19px; white-space: pre-line; }
+
+  /* Fleuron + footer */
+  .fleuron { text-align: center; color: var(--rule); font-family: var(--display); font-size: 22px; letter-spacing: 1em; margin: 8px 0 4px; user-select: none; }
+  footer.site {
+    margin-top: 80px; padding: 40px 72px 56px; border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 13px; color: var(--ink-soft);
+  }
+  footer.site .left { font-family: var(--display); font-style: italic; }
+
+  .more-link {
+    margin-top: 24px; font-family: var(--display); font-style: italic; font-size: 17px;
+    color: var(--accent); border-bottom: 1px solid var(--accent); display: inline-block; cursor: pointer;
+    background: none; border-top: 0; border-left: 0; border-right: 0; padding: 0 0 1px;
+  }
+
+  .download-link {
+    color: var(--accent); padding-bottom: 2px; border-bottom: 1px solid var(--accent);
+    font-family: var(--body); font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+  }
+
+  /* Page visibility */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    header.nav { padding: 20px 28px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    nav.menu { gap: 18px; }
+    section { padding: 40px 28px; }
+    .grid-hero { grid-template-columns: 1fr; gap: 32px; padding: 56px 28px 32px; }
+    .grid-side { grid-template-columns: 1fr; gap: 16px; }
+    h1.display { font-size: 56px; }
+    h1.page-title { font-size: 40px; }
+    .interests { column-count: 1; }
+    .pub-list li { grid-template-columns: 30px 1fr; }
+    .pub-list .yr { grid-column: 2; }
+    .talk-row, .course, .cv-row, dl.contact > div { grid-template-columns: 1fr; gap: 8px; }
+    .contact-grid, .cv-cols { grid-template-columns: 1fr; padding: 40px 28px; }
+    footer.site { padding: 28px; flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <span class="brand" data-go="home">Maria Gallego-Ortiz</span>
+  <nav class="menu">
+    <a data-go="home">Home</a>
+    <a data-go="research">Research</a>
+    <a data-go="publications">Publications</a>
+    <a data-go="teaching">Teaching</a>
+    <a data-go="talks">Talks</a>
+    <a data-go="cv">CV</a>
+    <a data-go="contact">Contact</a>
+  </nav>
+</header>
+
+<main id="root"></main>
+
+<script>
+const D = {
+  email: "maria.gallego.2@bc.edu",
+  tagline: "Imagination, ethics, and the moral life — between phenomenology and the Aristotelian tradition.",
+  bio: [
+    "I am a philosopher working at the intersection of moral philosophy, phenomenology, and the imagination. My research asks how the imagination shapes moral perception — how we see other people, how we attend to the world, and how attention itself becomes an ethical practice.",
+    "I am currently a Ph.D. candidate in Philosophy at Boston College, where I work primarily on Iris Murdoch, Paul Ricœur, and Gaston Bachelard. Before Boston, I read philosophy at the University of St Andrews and at the Universidad de La Sabana in Bogotá, where I am from.",
+    "Alongside my research, I teach Philosophy of the Person at Boston College, and I convene the Boston Phenomenology Circle. I write, on occasion, on questions of hospitality, embodiment, and literature."
+  ],
+  research: {
+    statement: "My dissertation develops an account of moral imagination drawing on Iris Murdoch's notion of attention and Paul Ricœur's hermeneutics of the self. I argue that imagination is not an ornament to ethical thought but its primary medium — the faculty by which the moral world becomes visible to us as a world of particular others.",
+    interests: [
+      "Moral imagination and ethical perception",
+      "Phenomenology of embodiment and hospitality",
+      "Iris Murdoch and twentieth-century moral realism",
+      "Ricœur, Bachelard, and the poetics of selfhood",
+      "Aristotle on phantasia and the rational soul",
+      "Feminist phenomenology and disability studies"
+    ],
+    inProgress: [
+      { title: "Imagination as Moral Vision", subtitle: "Dissertation, in progress", note: "A study of attention, imagination, and particularity in the work of Iris Murdoch, with detours through Ricœur and Bachelard." },
+      { title: "The Hospitality of the Pregnant Body", subtitle: "Article project", note: "Continuing the line of thought begun in Continental Philosophy Review (2025)." }
+    ]
+  },
+  publications: [
+    { year: "Forthcoming", authors: "Gallego-Ortiz, M.", title: "Ethics as Poetics: Exploring Imagination in Ethical Life through Gaston Bachelard and Paul Ricœur", venue: "Bachelard Studies" },
+    { year: "2026", authors: "Gallego-Ortiz, M.", title: "Iris Murdoch's Concept of Imagination and Its Role in Moral Life", venue: "Philosophies 11(2), 43", doi: "10.3390/philosophies11020043" },
+    { year: "2025", authors: "Gallego-Ortiz, M.", title: "The experience of pregnancy as an embodied metaphor of hospitality", venue: "Continental Philosophy Review 58, 403–423", doi: "10.1007/s11007-025-09691-5" },
+    { year: "2024", authors: "Gallego-Ortiz, M.", title: "Revising Gerty MacDowell's Identity and Agency: An Intersectional Feminist Disability Perspective", venue: "Humanities 13(6), 147", doi: "10.3390/h13060147" },
+    { year: "2024", authors: "Girado-Sierra, J. D., Gallego-Ortiz, M. C., & Thoene, U.", title: "Aristotelian versus Platonic and Machiavellian Interpretations of Phronesis: A Critical Reflection on Leadership and Management Education", venue: "International Social Science Journal", doi: "10.1111/issj.12527" }
+  ],
+  talks: [
+    { year: "2026", title: "Imagination and Moral Vision in Iris Murdoch's Moral Philosophy", venue: "APA Eastern Division Meeting, Baltimore" },
+    { year: "2025", title: "Reshaping Subjectivity through Women's Desire: A Kristevan Interpretation of Song of Songs", venue: "Psychology and the Other, Boston College" },
+    { year: "2025", title: "Ethics as Poetics: Exploring Imagination in Ethical Life through Gaston Bachelard", venue: "54th Annual North Texas Philosophical Association Conference, UT Dallas" },
+    { year: "2024", title: "Healing the Rupture: Imagining a Caring-Dwelling in the World through Bachelard and Ricœur", venue: "Séminaire INPR–ICP, International Network in Philosophy of Religion" },
+    { year: "2023", title: "Imagination in Moral Action: A Murdochian–Ricœurian Account", venue: "17th Annual Society for Ricœur Studies Conference, Institute for Christian Studies" },
+    { year: "2023", title: "PULSE: A Service-Learning Course to Promote Character Development in College Students", venue: "European Character and Virtue Association, Universidad Francisco de Vitoria", note: "with Jeronimo Ayesta" },
+    { year: "2023", title: "The Hospitality of the Pregnant Woman as a Possibility for Radical Hospitality", venue: "Fides Quaerens Conference: Hospitality and the Impossible, Villanova University" },
+    { year: "2022", title: "Against Radical Hospitality: A Feminist Reading", venue: "Southwest Seminar in Continental Philosophy, Texas State University" },
+    { year: "2022", title: "Making Sense of Akrasia in Plato's Protagoras", venue: "Southeastern Graduate Philosophy Conference, University of Florida" },
+    { year: "2022", title: "Iris Murdoch, Imagination and the Good Life", venue: "New Voices Conference, History of Women Philosophers and Scientists, Paderborn University" },
+    { year: "2019", title: "Definition and Ontological Unity of the Soul in Aristotle", venue: "XVIII Interamerican Congress of Philosophy, Colombia" },
+    { year: "2018", title: "Naturalism and Intentionality", venue: "XIV Philosophy Conference, Universidad de La Sabana" }
+  ],
+  teaching: {
+    intro: "I have been teaching philosophy in one form or another since 2015 — first to high-school students in Bogotá, then to undergraduates at La Sabana, and now to first-year students at Boston College. I think of teaching less as the transfer of knowledge than as a shared practice of attention.",
+    current: [
+      { role: "Teaching Fellow", where: "Department of Philosophy, Boston College", years: "2024 — present", courses: ["Philosophy of the Person I", "Philosophy of the Person II"] }
+    ],
+    past: [
+      { role: "Lecturer", where: "School of Philosophy & Human Sciences, Universidad de La Sabana", years: "2018 — 2021", courses: ["Ethics", "History of Ancient Philosophy", "Aristotle's De Anima (seminar)", "Theory of Knowledge", "Natural Theology", "Women in Philosophy"] },
+      { role: "High School Teacher", where: "ASPAEN Gimnasio Iragua", years: "2015 — 2016", courses: ["IB Philosophy (Higher Level)", "Theory of Knowledge"] }
+    ]
+  },
+  awards: [
+    { year: "2025", title: "AAUW International Fellowship" },
+    { year: "2025", title: "Clough Center Doctoral Fellowship", note: "Boston College" },
+    { year: "2022", title: "Distinction in Qualifying Paper", note: "MA in Philosophy, Boston College" },
+    { year: "2019", title: "Fulbright Grant", note: "Writing Skills for Successful Scholars, Cornell University" },
+    { year: "2016", title: "Colfuturo Scholarship-Loan", note: "MLitt, University of St Andrews" },
+    { year: "2015", title: "Summa Cum Laude Dissertation", note: "BA, Universidad de La Sabana" }
+  ],
+  education: [
+    { years: "2023 — 2028 (expected)", degree: "Ph.D. in Philosophy", school: "Boston College" },
+    { years: "2023", degree: "M.A. in Philosophy", school: "Boston College", thesis: "Iris Murdoch's Concept of Imagination: Towards an Account of Contingency and Particularity in Moral Theory (Adv. Elisa Magrì)" },
+    { years: "2017", degree: "M.Litt. in Philosophy", school: "University of St Andrews", thesis: "The Unity of the Aristotelian Account of Phantasia in De Anima and its Distinctive Function in the Rational Soul (Adv. Sarah Broadie)" },
+    { years: "2015", degree: "B.A. in Philosophy", school: "Universidad de La Sabana, Bogotá", thesis: "Summa Cum Laude" }
+  ],
+  service: [
+    { role: "Convener", org: "Boston Phenomenology Circle", years: "2023 — present" },
+    { role: "Member", org: "Boston College Philosophy Master's Council", years: "2021 — 2023" },
+    { role: "MA Representative", org: "Philosophy Graduate Student Association, Boston College", years: "2021 — 2023" }
+  ],
+  affiliations: ["Iris Murdoch Society", "Society for Ricœur Studies", "American Philosophical Association"],
+  languages: [
+    { lang: "Spanish", level: "Native" },
+    { lang: "English", level: "Fluent" },
+    { lang: "French", level: "Reading proficiency" },
+    { lang: "German", level: "Reading proficiency" }
+  ]
+};
+
+// Tiny templating helpers
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sectionLabel = (num, label) => `<div class="section-label">${num?`<span class="num">§ ${num}</span>`:""}<span class="small-caps">${label}</span><span class="line"></span></div>`;
+const fleuron = `<div class="fleuron">❦</div>`;
+const footer = `<footer class="site"><span class="left">Maria Gallego-Ortiz · Chestnut Hill, MA</span><span class="small-caps">MMXXVI</span></footer>`;
+
+const pages = {
+  home: () => `
+    <section class="grid-hero">
+      <div>
+        <div class="small-caps accent" style="margin-bottom:24px">Ph.D. Candidate in Philosophy · Boston College</div>
+        <h1 class="display">Maria<br><span class="italic">Gallego-Ortiz</span></h1>
+        <p class="tagline">${esc(D.tagline)}</p>
+      </div>
+      <div>
+        <div class="portrait"><img src="portrait.jpeg" alt="Maria Gallego-Ortiz"></div>
+        <div class="small-caps" style="text-align:center;margin-top:10px;font-size:10px">Stokes Hall · Boston College</div>
+      </div>
+    </section>
+    <hr class="rule">
+    <section class="grid-side">
+      <div class="small-caps" style="padding-top:6px">About</div>
+      <div class="bio" style="max-width:620px">
+        ${D.bio.map((p,i)=>`<p${i===0?' class="first"':''}>${esc(p)}</p>`).join("")}
+      </div>
+    </section>
+    <hr class="rule">
+    <section>
+      ${sectionLabel("i","Recent & Selected Writing")}
+      <ul class="home-pub-list">
+        ${D.publications.slice(0,3).map(p=>`
+          <li>
+            <div class="yr">${esc(p.year)}</div>
+            <div>
+              <div class="title">“${esc(p.title)}.”</div>
+              <div class="venue">${esc(p.venue)}</div>
+            </div>
+          </li>`).join("")}
+      </ul>
+      <button class="more-link" data-go="publications">See all publications →</button>
+    </section>
+    ${fleuron}${footer}
+  `,
+
+  research: () => `
+    <section style="padding:72px 72px 32px">
+      <div class="small-caps accent" style="margin-bottom:18px">Research</div>
+      <h1 class="page-title">On <span class="italic">imagination</span> and<br>the moral life</h1>
+    </section>
+    <section class="grid-side" style="padding-top:32px">
+      <div class="small-caps" style="padding-top:6px">Statement</div>
+      <p class="lede">${esc(D.research.statement)}</p>
+    </section>
+    <hr class="rule">
+    <section class="grid-side">
+      <div class="small-caps" style="padding-top:6px">Areas</div>
+      <ul class="interests">${D.research.interests.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    </section>
+    <hr class="rule">
+    <section class="grid-side">
+      <div class="small-caps" style="padding-top:6px">In progress</div>
+      <div>
+        ${D.research.inProgress.map((p,i)=>`
+          <article style="margin-bottom:${i===D.research.inProgress.length-1?0:'32px'}">
+            <h3 style="font-family:var(--display);font-weight:500;font-size:26px;margin:0;line-height:1.2">${esc(p.title)}</h3>
+            <div class="small-caps accent" style="margin-top:6px">${esc(p.subtitle)}</div>
+            <p style="margin:10px 0 0;max-width:580px">${esc(p.note)}</p>
+          </article>`).join("")}
+      </div>
+    </section>
+    ${fleuron}${footer}
+  `,
+
+  publications: () => `
+    <section style="padding:72px 72px 40px">
+      <div class="small-caps accent" style="margin-bottom:18px">Publications</div>
+      <h1 class="page-title"><span class="italic">Articles</span> & chapters</h1>
+    </section>
+    <section style="padding-top:0">
+      <ol class="pub-list">
+        ${D.publications.map((p,i)=>`
+          <li>
+            <div class="idx">${String(i+1).padStart(2,'0')}</div>
+            <div class="yr">${esc(p.year)}</div>
+            <div>
+              <div class="authors">${esc(p.authors)}</div>
+              <div class="title">“${esc(p.title)}.”</div>
+              <div class="venue">${esc(p.venue)}${p.doi?` <a class="doi" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">doi: ${esc(p.doi)}</a>`:''}</div>
+            </div>
+          </li>`).join("")}
+      </ol>
+    </section>
+    ${fleuron}${footer}
+  `,
+
+  teaching: () => `
+    <section style="padding:72px 72px 32px">
+      <div class="small-caps accent" style="margin-bottom:18px">Teaching</div>
+      <h1 class="page-title">A practice of <span class="italic">attention</span></h1>
+    </section>
+    <section class="grid-side" style="padding-top:0">
+      <div class="small-caps" style="padding-top:6px">Approach</div>
+      <p class="lede">${esc(D.teaching.intro)}</p>
+    </section>
+    <hr class="rule">
+    <section>
+      ${sectionLabel("i","Currently")}
+      ${D.teaching.current.map(c=>courseBlock(c)).join("")}
+    </section>
+    <hr class="rule">
+    <section>
+      ${sectionLabel("ii","Previously")}
+      ${D.teaching.past.map(c=>courseBlock(c)).join("")}
+    </section>
+    ${fleuron}${footer}
+  `,
+
+  talks: () => {
+    const byYear = {};
+    D.talks.forEach(t => { (byYear[t.year] = byYear[t.year] || []).push(t); });
+    const years = Object.keys(byYear).sort((a,b)=>b.localeCompare(a));
+    return `
+      <section style="padding:72px 72px 40px">
+        <div class="small-caps accent" style="margin-bottom:18px">Talks</div>
+        <h1 class="page-title">Conferences & <span class="italic">presentations</span></h1>
+      </section>
+      <section style="padding-top:0">
+        ${years.map(y=>`
+          <div class="talk-row">
+            <div class="yr">${esc(y)}</div>
+            <ul>
+              ${byYear[y].map(t=>`
+                <li>
+                  <div class="t">“${esc(t.title)}.”</div>
+                  <div class="v">${esc(t.venue)}${t.note?` · ${esc(t.note)}`:''}</div>
+                </li>`).join("")}
+            </ul>
+          </div>`).join("")}
+      </section>
+      ${fleuron}${footer}
+    `;
+  },
+
+  cv: () => `
+    <section style="padding:72px 72px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+      <div>
+        <div class="small-caps accent" style="margin-bottom:18px">Curriculum Vitae</div>
+        <h1 class="page-title">Curriculum <span class="italic">vitae</span></h1>
+      </div>
+      <a class="download-link" href="cv.pdf" download>Download PDF ↓</a>
+    </section>
+    <section style="padding-top:32px">
+      ${sectionLabel("i","Education")}
+      ${D.education.map(e=>`
+        <div class="cv-row">
+          <div class="yr">${esc(e.years)}</div>
+          <div>
+            <div class="primary">${esc(e.degree)}</div>
+            <div class="secondary">${esc(e.school)}</div>
+            ${e.thesis?`<div class="tertiary">${esc(e.thesis)}</div>`:''}
+          </div>
+        </div>`).join("")}
+    </section>
+    <section>
+      ${sectionLabel("ii","Fellowships, grants & awards")}
+      ${D.awards.map(a=>`
+        <div class="cv-row">
+          <div class="yr">${esc(a.year)}</div>
+          <div>
+            <div class="primary" style="font-size:17px">${esc(a.title)}</div>
+            ${a.note?`<div class="secondary" style="font-size:14px">${esc(a.note)}</div>`:''}
+          </div>
+        </div>`).join("")}
+    </section>
+    <section>
+      ${sectionLabel("iii","Service")}
+      ${D.service.map(s=>`
+        <div class="cv-row">
+          <div class="yr">${esc(s.years)}</div>
+          <div>
+            <div class="primary" style="font-size:17px">${esc(s.role)}</div>
+            <div class="secondary" style="font-size:14px">${esc(s.org)}</div>
+          </div>
+        </div>`).join("")}
+    </section>
+    <div class="cv-cols">
+      <div>
+        ${sectionLabel("iv","Affiliations")}
+        <ul>${D.affiliations.map(a=>`<li class="italic" style="display:block">${esc(a)}</li>`).join("")}</ul>
+      </div>
+      <div>
+        ${sectionLabel("v","Languages")}
+        <ul>${D.languages.map(l=>`<li><span>${esc(l.lang)}</span><span class="italic" style="color:var(--ink-soft)">${esc(l.level)}</span></li>`).join("")}</ul>
+      </div>
+    </div>
+    ${fleuron}${footer}
+  `,
+
+  contact: () => `
+    <section class="contact-grid">
+      <div>
+        <div class="small-caps accent" style="margin-bottom:18px">Contact</div>
+        <h1 class="page-title" style="font-size:64px;line-height:1.02;margin-bottom:24px">Write <span class="italic">to me</span></h1>
+        <p class="lede">I welcome correspondence on shared questions — about Murdoch, Ricœur, hospitality, or imagination — and from students considering graduate study in philosophy.</p>
+      </div>
+      <dl class="contact">
+        <div><dt class="small-caps">Email</dt><dd><a href="mailto:${D.email}">${D.email}</a></dd></div>
+        <div><dt class="small-caps">Affiliation</dt><dd>Department of Philosophy
+Boston College</dd></div>
+        <div><dt class="small-caps">Office</dt><dd>Stokes Hall
+140 Commonwealth Ave.
+Chestnut Hill, MA 02467</dd></div>
+        <div><dt class="small-caps">By appointment</dt><dd>Office hours by request</dd></div>
+      </dl>
+    </section>
+    ${fleuron}${footer}
+  `,
+};
+
+function courseBlock(c) {
+  return `
+    <div class="course">
+      <div class="yr">${esc(c.years)}</div>
+      <div>
+        <div class="role">${esc(c.role)}</div>
+        <div class="where">${esc(c.where)}</div>
+        <ul class="course-tags">${c.courses.map(co=>`<li>${esc(co)}</li>`).join("")}</ul>
+      </div>
+    </div>`;
+}
+
+function go(page) {
+  if (!pages[page]) page = "home";
+  document.getElementById("root").innerHTML = pages[page]();
+  document.querySelectorAll("nav.menu a").forEach(a => a.classList.toggle("active", a.dataset.go === page));
+  history.replaceState(null, "", "#" + page);
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-go]");
+  if (!t) return;
+  e.preventDefault();
+  go(t.dataset.go);
+});
+
+const initial = (location.hash || "#home").slice(1);
+go(initial);
+</script>
+</body>
+</html>
